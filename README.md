@@ -1,5 +1,9 @@
 # GhostIQ
 
+**Live: https://ghost-iq-frontend.vercel.app**
+
+> The live site is the frontend only. The landing page works and sign-in opens Internet Identity, but no backend is connected, so analyses are not saved and there is no history.
+
 A web app that turns your own impressions of a chat ("they reply later", "I always text first") into a 0-100 "ghosting risk" score, keeps a history of past scores and shows some general advice.
 
 It is a for-fun, rule-based score. It has not been tested against real conversations, so do not treat it as a prediction about a person.
@@ -28,7 +32,7 @@ You set six sliders from 0 to 100 and can paste one recent message. `src/fronten
 
 | Part | State |
 |---|---|
-| Sign-in with Internet Identity | In the code; needs a deployed backend |
+| Sign-in with Internet Identity | The live site opens the Internet Identity page; not tested past that point |
 | Save, list and delete analyses, averages | In the code (`src/backend/main.mo`), limited to the signed-in user |
 | Advisor chat | **Not AI.** It calls `getAIAdvice`, which the backend does not have, so it always falls back to a random prepared reply for your risk level. It does not read what you type |
 | OpenAI integration | Planned only, see `spec.md` |
@@ -50,7 +54,7 @@ pnpm check
 pnpm exec vite build
 ```
 
-This builds the frontend only. Signing in and saving need a deployed backend: `src/frontend/env.json` contains placeholders that Caffeine fills in. `build.sh` is Caffeine's own build script and expects the Motoko compiler at a fixed path on their machine.
+This builds the frontend only. Saving needs a deployed backend: `src/frontend/env.json` contains placeholders that Caffeine fills in. `build.sh` is Caffeine's own build script and expects the Motoko compiler at a fixed path on their machine.
 
 ## Layout
 
